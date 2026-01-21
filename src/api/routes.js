@@ -2,6 +2,83 @@ const express = require('express');
 const router = express.Router();
 const db = require('../database');
 
+
+
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     Job:
+ *       type: object
+ *       properties:
+ *         id:
+ *           type: string
+ *           description: The auto-generated id of the job
+ *         company_name:
+ *           type: string
+ *           description: Name of the company
+ *         title:
+ *           type: string
+ *           description: Job title
+ *         location:
+ *           type: string
+ *           description: Job location
+ *         experience:
+ *           type: string
+ *           description: Required experience (if available)
+ *         apply_url:
+ *           type: string
+ *           description: URL to apply for the job
+ *         source_url:
+ *           type: string
+ *           description: Source URL where the job was found
+ *         first_seen:
+ *           type: string
+ *           format: date-time
+ *         last_seen:
+ *           type: string
+ *           format: date-time
+ */
+
+/**
+ * @swagger
+ * /api/jobs:
+ *   get:
+ *     summary: Returns the list of all indexed jobs
+ *     tags: [Jobs]
+ *     parameters:
+ *       - in: query
+ *         name: company
+ *         schema:
+ *           type: string
+ *         description: Filter by company name
+ *       - in: query
+ *         name: location
+ *         schema:
+ *           type: string
+ *         description: Filter by location
+ *       - in: query
+ *         name: limit
+ *         schema:
+ *           type: integer
+ *           default: 50
+ *         description: Number of jobs to return
+ *       - in: query
+ *         name: offset
+ *         schema:
+ *           type: integer
+ *           default: 0
+ *         description: Offset for pagination
+ *     responses:
+ *       200:
+ *         description: The list of jobs
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Job'
+ */
 // GET /api/jobs
 router.get('/jobs', async (req, res) => {
   try {
@@ -42,6 +119,29 @@ router.get('/jobs', async (req, res) => {
   }
 });
 
+/**
+ * @swagger
+ * /api/jobs/{id}:
+ *   get:
+ *     summary: Get a job by ID
+ *     tags: [Jobs]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: string
+ *         required: true
+ *         description: The job ID
+ *     responses:
+ *       200:
+ *         description: The job description
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Job'
+ *       404:
+ *         description: Job not found
+ */
 // GET /api/jobs/:id
 router.get('/jobs/:id', async (req, res) => {
   try {
