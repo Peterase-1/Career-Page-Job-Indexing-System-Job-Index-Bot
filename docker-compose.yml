@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: job_index_postgres
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+      POSTGRES_DB: ${DB_NAME:-job_index_db}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - job_index_postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:alpine
+    container_name: job_index_redis
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - job_index_redis_data:/data
+    networks:
+      - job_index_net
+
+networks:
+  job_index_net:
+    driver: bridge
+
+volumes:
+  job_index_postgres_data:
+  job_index_redis_data:
